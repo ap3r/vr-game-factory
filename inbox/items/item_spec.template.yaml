@@ -1,0 +1,13 @@
+# VR Game Factory — Item / Collectible / Wearable Spec Template
+# Copy to inbox/items/<id>.yaml alongside inbox/items/<id>.jpg
+
+id: <item_id>                     # lowercase_snake_case
+display_name: "<Item Name>"
+tier: item                        # <=600 tris
+item_type: collectible            # collectible | consumable | hat | mask | belt | pet_egg
+target_height_m: 0.35
+effect: "Restores health or snaps onto your head in VR"
+palette:
+  primary: "#F59E0B"
+  secondary: "#FEF3C7"
+  emissive_accent: "#38BDF8"

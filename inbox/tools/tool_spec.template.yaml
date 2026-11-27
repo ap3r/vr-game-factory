@@ -1,0 +1,16 @@
+# VR Game Factory — Held Tool / Weapon / Toy Spec Template
+# Copy to inbox/tools/<id>.yaml alongside inbox/tools/<id>.jpg
+
+id: <tool_id>                     # lowercase_snake_case
+display_name: "<Tool Name>"
+tier: weapon                      # <=1,200 tris
+tool_type: melee                  # melee | launcher | bow | wand | grappling_hook | flashlight | racket
+target_height_m: 0.85             # Total length in meters
+action_description: "Swing or pull trigger to fire glowing bubbles"
+palette:
+  primary: "#7C5A3C"              # Handle / grip
+  secondary: "#94A3B8"            # Head / barrel / blade
+  emissive_accent: "#38BDF8"      # Optional glow
+sockets:
+  - GripPoint
+  - HitTip

@@ -1,0 +1,13 @@
+# VR Game Factory — Structure / Landmark Spec Template
+# Copy to inbox/structures/<id>.yaml alongside inbox/structures/<id>.jpg
+
+id: <structure_id>                # lowercase_snake_case
+display_name: "<Landmark Name>"
+tier: structure                   # structure (<=4,500 tris) | prop (<=800 tris)
+target_height_m: 4.5
+climbable: true                   # Can players Gorilla-Tag climb it?
+interior_accessible: false        # Can players walk inside?
+palette:
+  primary: "#8B5A2B"
+  secondary: "#64748B"
+  emissive_accent: "#FBBF24"

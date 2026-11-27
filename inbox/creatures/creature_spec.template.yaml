@@ -1,0 +1,21 @@
+# VR Game Factory — Creature / Character Spec Template
+# Copy to inbox/creatures/<id>.yaml alongside inbox/creatures/<id>.jpg
+
+id: <creature_id>                 # lowercase_snake_case
+display_name: "<Display Name>"
+tier: mob                         # mob (<=3,500 tris) | boss (<=6,500 tris)
+target_height_m: 1.5              # Real-world VR height in meters
+habitat: starter_zone             # Where it spawns in your world
+behavior: friendly_wander         # friendly_wander | chaser | jumper | flyer | ranged | boss
+special_move: "Hop & Splash"      # Signature move or quirky animation
+max_hp: 40                        # Optional if combat-enabled
+palette:
+  primary: "#4ADE80"
+  secondary: "#1E293B"
+  emissive_accent: "#38BDF8"
+rig_type: biped                   # biped | quadruped | flyer | slime | mech
+animations:
+  - Idle_Bounce
+  - Run_Loop
+  - Attack_Telegraph
+  - Defeat_Pop

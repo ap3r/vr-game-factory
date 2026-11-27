@@ -1,0 +1,65 @@
+# ==============================================================================
+# VR Game Factory — .gitignore (Unity 6 + Blender MCP + Quest APK Builds)
+# ==============================================================================
+
+# --- Unity 6 Generated & Cache Directories ---
+unity-vr-game/[Ll]ibrary/
+unity-vr-game/[Tt]emp/
+unity-vr-game/[Oo]bj/
+unity-vr-game/[Bb]uild/
+unity-vr-game/[Bb]uilds/
+unity-vr-game/[Ll]ogs/
+unity-vr-game/[Uu]ser[Ss]ettings/
+unity-vr-game/[Mm]emory[Cc]aptures/
+unity-vr-game/[Rr]ecordings/
+unity-vr-game/.utmp/
+unity-vr-game/Assets/AssetStoreTools*
+
+# --- Unity Generated IDE / Solution Files (contain local machine paths) ---
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.vscode/
+.idea/
+
+# --- Built Quest APKs & Package Exports ---
+builds/*
+!builds/.gitkeep
+*.apk
+*.aab
+*.obb
+*.unitypackage
+
+# --- Intermediate Blender Work Files & Critique Renders ---
+work/*
+!work/.gitkeep
+*.blend1
+*.blend2
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# --- OS & Stray Tool Artifacts ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+/Library/
