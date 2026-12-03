@@ -3,49 +3,561 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hunter VR — Privacy Policy</title>
+  <title>Hunter VR — Open-World Co-op Monster Hunting RPG | Clear Window Studios</title>
+  <meta name="description" content="Climb, swing, sail, and hunt 20 hand-drawn monsters solo or in 2–4 player VR co-op across forests, crystal caves, volcanoes, sky islands, and the open ocean on Meta Quest." />
+  <meta property="og:title" content="Hunter VR — Clear Window Studios" />
+  <meta property="og:description" content="Physical open-world VR monster-hunting & sailing RPG for Meta Quest. Solo or 2–4 player co-op with 3D spatial voice chat." />
+  <meta property="og:image" content="img/cover_landscape.webp" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/webp" href="img/icon.webp" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1e293b; background: #f8fafc; }
-    h1 { color: #0f172a; border-bottom: 3px solid #0284c7; padding-bottom: 10px; }
-    h2 { color: #0369a1; margin-top: 28px; }
-    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; }
-    .meta { color: #64748b; font-size: 0.92rem; }
+    :root {
+      --bg: #08131f;
+      --bg-alt: #0d1d2e;
+      --card: rgba(16, 34, 54, 0.82);
+      --border: rgba(120, 210, 255, 0.16);
+      --gold: #f5b942;
+      --gold-deep: #d98218;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --text: #eef6ff;
+      --muted: #9eb7cf;
+      --max: 1140px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #12314f 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 19, 31, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 56px 20px 72px;
+      background:
+        linear-gradient(180deg, rgba(8, 19, 31, 0.52) 0%, rgba(8, 19, 31, 0.92) 86%, var(--bg) 100%),
+        url("img/cover_landscape.webp") center/cover no-repeat;
+    }
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-logo {
+      max-width: 390px;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+      margin-bottom: 14px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(13, 29, 46, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #d7efff;
+    }
+    .pill.gold {
+      border-color: rgba(245, 185, 66, 0.5);
+      color: #ffe29a;
+    }
+    .hero-lead {
+      font-size: 1.15rem;
+      color: #dcebf8;
+      max-width: 560px;
+      margin: 0 0 24px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: #1c1002;
+      box-shadow: 0 8px 24px rgba(245, 185, 66, 0.32);
+    }
+    .btn-secondary {
+      background: rgba(15, 36, 58, 0.88);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hero-art {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-art img {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Sections */
+    section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 58px 20px;
+    }
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.2;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 30px;
+    }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: #ffffff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .badge-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    /* Screenshot Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .shot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .shot:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 185, 66, 0.55);
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .shot figcaption {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: #d6e8f8;
+      font-weight: 600;
+    }
+
+    /* Safety & Support split */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    ul.clean-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    ul.clean-list li { margin-bottom: 8px; }
+    ul.clean-list strong { color: var(--text); }
+
+    /* Support Box */
+    .support-banner {
+      background: linear-gradient(135deg, rgba(17, 45, 72, 0.92) 0%, rgba(12, 29, 46, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .contact-chip {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #d7f2ff;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(5, 13, 22, 0.85);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer .links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 15, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1100px, 95vw);
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .lightbox-cap {
+      margin-top: 12px;
+      color: #e2f1ff;
+      font-weight: 600;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner, .support-banner { grid-template-columns: 1fr; }
+      .hero-art { order: -1; }
+      .hero-art img { max-width: 280px; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Hunter VR — Privacy Policy</h1>
-    <p class="meta"><strong>Effective Date:</strong> November 27, 2026 &nbsp;|&nbsp; <strong>App ID:</strong> 1510657308789349 &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:ndrier@gmail.com">ndrier@gmail.com</a></p>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="img/icon.webp" alt="Hunter VR Icon" />
+        <span>Hunter VR</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#world">World</a>
+        <a href="#gallery">Screenshots</a>
+        <a href="#safety">Co-op &amp; Safety</a>
+        <a href="#support">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
 
-    <p>Hunter VR ("the App", "we", "our") respects your privacy and is designed so players and families can explore, craft, and play co-op VR adventures together safely. This Privacy Policy explains what limited data is processed when you play Hunter VR on Meta Quest.</p>
+  <main id="top">
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <img class="hero-logo" src="img/logo.webp" alt="Hunter VR Logo" />
+          <div class="pill-row">
+            <span class="pill gold">Meta Quest 3 / 3S / 2 / Pro</span>
+            <span class="pill">2–4 Player Co-op + 3D Voice</span>
+            <span class="pill">Mixed Ages (10+)</span>
+            <span class="pill">Early Access</span>
+          </div>
+          <p class="hero-lead">
+            Climb, swing, sail, and hunt <strong>20 hand-drawn monsters</strong> solo or with friends in a physical
+            <strong>1200m × 1200m</strong> open-world VR adventure built with Gorilla-Tag arm locomotion and ambidextrous combat.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#gallery">Explore Screenshots</a>
+            <a class="btn btn-secondary" href="#support">Player Support &amp; Controls</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="img/cover_portrait.webp" alt="Hunter VR Key Art featuring co-op VR hunters, Crystal Golem, Magma Drake, Sky Islands, and Pirate Ships" />
+        </div>
+      </div>
+    </div>
 
-    <h2>1. Information We Collect &amp; How It Is Used</h2>
-    <ul>
-      <li><strong>Local Save Data (Stored Only on Your Headset):</strong> Your inventory, crafted weapons, unlocked tech-tree nodes, boss trophy counts, wearables, and VR comfort settings are stored locally on your Meta Quest device (<code>hunter_profile.json</code>). You can erase this data at any time in-game using the <em>Reset Save</em> plaque or by uninstalling the app.</li>
-      <li><strong>Meta Platform Entitlement Verification:</strong> At startup, Hunter VR checks your Meta Horizon entitlement via the Meta Platform SDK solely to confirm you own or have access to the app. We do not collect or store your real name, email address, or friends list on external servers.</li>
-      <li><strong>Anonymous Multiplayer Session IDs (Optional Co-op):</strong> When you choose to Host or Join a 2–4 player Co-op room, Unity Gaming Services (Authentication &amp; Multiplayer Relay/Sessions) assigns a random anonymous session identifier to route gameplay data (head/hand transforms, held weapons, boss state) between players in your room.</li>
-      <li><strong>Real-Time Spatial Voice Chat (Optional Co-op):</strong> When you join a Co-op room with your microphone unmuted, Unity Vivox transmits live real-time voice audio solely to the other players in your active room. <strong>Voice audio is ephemeral and is never recorded, archived, or sold by us.</strong> You may mute your microphone at any time on the in-game Co-op Board or via Meta Quest system settings.</li>
-    </ul>
+    <section id="world">
+      <div class="section-kicker">1200m × 1200m Living Open World</div>
+      <h2>7 Hand-Crafted Biomes &amp; the Open Ocean</h2>
+      <p class="section-sub">
+        Every creature, weapon, and landmark in Hunter VR started as a hand-drawn sketch — brought to life for smooth 72–90 FPS Meta Quest VR gameplay.
+      </p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="badge-num">Hub &amp; Progression</div>
+          <h3>Shop Clearing &amp; Oakheart Village</h3>
+          <p>Craft gear at the Workbench, unlock branches on the 3D Tech Tree, claim Bounty Contracts, grind loot for Skulk, snap on wearables, and display boss trophies on your Trophy Lodge Wall.</p>
+        </article>
+        <article class="card">
+          <div class="badge-num">Open Ocean Expansion</div>
+          <h3>Sailing Sloops &amp; Pirate Battles</h3>
+          <p>Build your own sailing sloop at the Shipwright Dock, steer the wheel, raise sails, fire broadside cannons at patrolling Skeleton Pirate ships, and conquer 5 islands including Skull Island and Leviathan Atoll.</p>
+        </article>
+        <article class="card">
+          <div class="badge-num">Underground Mines</div>
+          <h3>Crystalline Mountain Cave</h3>
+          <p>Grab a glowing Hunter Torch and explore pitch-black subterranean tunnels carved beneath the snowcapped summit — home to Prism Maw and the vaulted Crystal Golem chamber.</p>
+        </article>
+        <article class="card">
+          <div class="badge-num">Mythic Boss Arena</div>
+          <h3>Volcano Caldera</h3>
+          <p>Parkour across climbable basalt pillars above molten lava and ride volcanic bounce vents to take down the flame-breathing Mythic Magma Drake.</p>
+        </article>
+        <article class="card">
+          <div class="badge-num">Vertical Playground</div>
+          <h3>3-Tier Sky Island Realm</h3>
+          <p>Launch skyward on Giant Bouncy Mushrooms, grapple between floating islands, ride zip-lines past cascading waterfalls, and battle the flying lightning boss Sky Wraith.</p>
+        </article>
+        <article class="card">
+          <div class="badge-num">Exploration &amp; Thrills</div>
+          <h3>Swamp Marsh &amp; Mountain Ice-Slide</h3>
+          <p>Hop lily pads past Moss Croc and Bogmaw, dive through the hidden waterfall cavern, or climb the monster-free snowcapped peak and sled down a 22-segment ice chute back to camp.</p>
+        </article>
+      </div>
+    </section>
 
-    <h2>2. Data We Do NOT Collect</h2>
-    <p>Hunter VR does <strong>not</strong> sell personal data, does <strong>not</strong> run third-party advertising trackers, does <strong>not</strong> collect precise GPS location, and does <strong>not</strong> require creating a separate account or entering an email address to play.</p>
+    <section id="gallery">
+      <div class="section-kicker">Captured Directly In-Game</div>
+      <h2>In-Game Screenshots</h2>
+      <p class="section-sub">Click any screenshot to inspect full-size.</p>
+      <div class="gallery">
+        <figure class="shot" data-full="img/ss_01_shop.webp" data-cap="Shop Clearing — Shop Stall, Item Pedestals, Campfire, Crafting Workbench &amp; Mountain Ice-Slide">
+          <img src="img/ss_01_shop.webp" alt="Hunter VR Shop Clearing" loading="lazy" />
+          <figcaption>Shop Clearing &amp; Base Camp</figcaption>
+        </figure>
+        <figure class="shot" data-full="img/ss_02_cave.webp" data-cap="Crystalline Mountain Cave — Vaulted Boss Chamber &amp; Crystal Golem">
+          <img src="img/ss_02_cave.webp" alt="Hunter VR Crystal Cave Boss Chamber" loading="lazy" />
+          <figcaption>Crystalline Cave &amp; Crystal Golem</figcaption>
+        </figure>
+        <figure class="shot" data-full="img/ss_03_volcano.webp" data-cap="Volcano Caldera — Climbable Basalt Pillars &amp; Mythic Magma Drake">
+          <img src="img/ss_03_volcano.webp" alt="Hunter VR Volcano Caldera" loading="lazy" />
+          <figcaption>Volcano Caldera &amp; Magma Drake</figcaption>
+        </figure>
+        <figure class="shot" data-full="img/ss_04_sky.webp" data-cap="3-Tier Sky Island Realm — Floating Islands, Waterfall, Zip-Lines &amp; Sky Wraith">
+          <img src="img/ss_04_sky.webp" alt="Hunter VR Sky Island Realm" loading="lazy" />
+          <figcaption>3-Tier Sky Island Realm</figcaption>
+        </figure>
+        <figure class="shot" data-full="img/ss_05_sailing.webp" data-cap="Open Ocean — Shipwright Dock &amp; Buildable Player Sailing Sloop">
+          <img src="img/ss_05_sailing.webp" alt="Hunter VR Shipwright Dock and Sailing Sloop" loading="lazy" />
+          <figcaption>Shipwright Dock &amp; Sailing Sloop</figcaption>
+        </figure>
+        <figure class="shot" data-full="img/ss_06_pirates.webp" data-cap="High Seas Combat — Skeleton Pirate Ship with Broadside Cannons">
+          <img src="img/ss_06_pirates.webp" alt="Hunter VR Pirate Ship Battle" loading="lazy" />
+          <figcaption>Pirate Ship &amp; Skeleton Crew</figcaption>
+        </figure>
+      </div>
+    </section>
 
-    <h2>3. Third-Party Infrastructure Providers</h2>
-    <p>Optional online co-op and platform verification rely on:</p>
-    <ul>
-      <li><strong>Meta Platforms, Inc.</strong> (Meta Horizon Platform SDK — entitlement verification)</li>
-      <li><strong>Unity Technologies</strong> (Unity Gaming Services Authentication, Multiplayer Relay/Sessions, and Vivox live voice transport)</li>
-    </ul>
+    <section id="safety">
+      <div class="section-kicker">Designed for Friends &amp; Families</div>
+      <h2>Co-op Multiplayer, Comfort &amp; Youth Safety</h2>
+      <div class="split-2">
+        <div class="card">
+          <h3>2–4 Player Co-op + 3D Spatial Voice</h3>
+          <ul class="clean-list">
+            <li><strong>Public &amp; Private Rooms:</strong> Auto-join a public forest or create a private 6-character code room for friends and family.</li>
+            <li><strong>Scaled Co-op Combat:</strong> Boss HP scales per hunter (+60% per extra teammate) with physical shared world drops and high-five teammate revives.</li>
+            <li><strong>Ephemeral 3D Voice:</strong> Spatial voice chat powered by Unity Vivox — live only, never recorded or stored.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>VR Comfort &amp; Mixed Ages (10+) Safeguards</h3>
+          <ul class="clean-list">
+            <li><strong>Left Menu (☰) Overlay Anytime:</strong> Snap (30°/45°/60°) or Smooth Turn, Height Offset, Comfort Vignette, and Calm Seas ship stabilization.</li>
+            <li><strong>Players &amp; Safety Roster:</strong> Instantly mute your mic, mute individual players, block/hide a player, or switch rooms from the Left Menu.</li>
+            <li><strong>Automatic Child Account Protection:</strong> Uses Meta's <code>UserAgeCategory</code> API to automatically lock Child (10–12) accounts out of public stranger lobbies and open voice chat while keeping solo and private code rooms playable.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <h2>4. Data Retention &amp; Deletion Requests</h2>
-    <p>Local save files remain only on your headset until reset or uninstalled. Anonymous co-op session data and live voice audio are transient and deleted automatically when a session ends. To request deletion of any anonymous Unity Gaming Services player identifier or ask privacy questions, email <a href="mailto:ndrier@gmail.com">ndrier@gmail.com</a>.</p>
+    <section id="support">
+      <div class="support-banner">
+        <div>
+          <div class="section-kicker">Clear Window Studios Support</div>
+          <h2>Need Help or Found a Bug?</h2>
+          <p class="section-sub" style="margin-bottom: 14px;">
+            Reach out directly for bug reports, Meta Quest setup questions, account/data deletion requests, or parent inquiries. We read every email!
+          </p>
+          <a class="contact-chip" href="mailto:ndrier@gmail.com">ndrier@gmail.com</a>
+          <p style="margin-top: 14px; font-size: 0.9rem; color: var(--muted);">
+            Also review our <a href="privacy.html">Privacy Policy</a> (Meta Horizon Store App ID <code>1510657308789349</code>).
+          </p>
+        </div>
+        <div class="card" style="background: rgba(8, 19, 31, 0.72);">
+          <h3>Quick Quest Controls</h3>
+          <ul class="clean-list" style="font-size: 0.9rem;">
+            <li><strong>Move &amp; Climb:</strong> Push off ground, cliffs &amp; trees with your hands (Gorilla-Tag style)</li>
+            <li><strong>Grab / Equip:</strong> Grip buttons (full Left &amp; Right ambidextrous support)</li>
+            <li><strong>Backpack:</strong> Reach over shoulder or press Y / B to swap gear</li>
+            <li><strong>Comfort &amp; Safety Menu:</strong> Press Left Controller Menu (<strong>☰</strong>) anytime</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <h2>5. Children's Privacy &amp; Mixed Ages (10+) Safeguards</h2>
-    <p>Hunter VR is built as a family-friendly cartoon adventure for Mixed Ages (10+). At startup, Hunter VR queries the Meta Horizon <code>UserAgeCategory</code> API (without collecting birthdates or personal information). For Child (10–12 / <code>CH</code>) accounts, Hunter VR automatically enables <strong>Youth Privacy Mode</strong>: public stranger matchmaking (Quick Join) and open voice chat are disabled, while solo play and private code-only rooms remain available. Zero third-party ads or behavioral analytics trackers are ever used. Parents and guardians can also manage Quest permissions through Meta Family Center.</p>
+  <footer>
+    <div class="links">
+      <a href="#world">World</a>
+      <a href="#gallery">Screenshots</a>
+      <a href="#safety">Safety</a>
+      <a href="#support">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <div>&copy; 2026 Clear Window Studios &mdash; Hunter VR for Meta Quest</div>
+  </footer>
 
-    <h2>6. Updates to This Policy</h2>
-    <p>If we add optional features such as Meta Cloud Saves or Expansion Packs in future updates, we will update this Privacy Policy and its effective date before releasing those features.</p>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <button class="lightbox-close" id="lightboxClose" type="button">Close &times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
   </div>
+
+  <script>
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightboxImg");
+    const lbCap = document.getElementById("lightboxCap");
+    const closeLb = () => lb.classList.remove("open");
+
+    document.querySelectorAll(".shot").forEach((el) => {
+      el.addEventListener("click", () => {
+        lbImg.src = el.dataset.full;
+        lbImg.alt = el.dataset.cap;
+        lbCap.textContent = el.dataset.cap;
+        lb.classList.add("open");
+      });
+    });
+    document.getElementById("lightboxClose").addEventListener("click", closeLb);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+  </script>
 </body>
 </html>
