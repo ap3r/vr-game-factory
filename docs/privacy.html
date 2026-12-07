@@ -5,47 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hunter VR — Privacy Policy | Clear Window Studios</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1e293b; background: #f8fafc; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1e293b; background: #f8fafc; }
     h1 { color: #0f172a; border-bottom: 3px solid #0284c7; padding-bottom: 10px; }
-    h2 { color: #0369a1; margin-top: 28px; }
-    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; }
+    h2 { color: #0369a1; margin-top: 30px; }
+    h3 { color: #0f172a; margin-top: 20px; font-size: 1.05rem; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
     .meta { color: #64748b; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 0.95rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+    .callout { background: #f0f9ff; border-left: 4px solid #0284c7; padding: 14px 18px; border-radius: 6px; margin: 16px 0; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Hunter VR — Privacy Policy</h1>
-    <p class="meta"><strong>Developer:</strong> Clear Window Studios &nbsp;|&nbsp; <strong>Effective Date:</strong> December 3, 2026 &nbsp;|&nbsp; <strong>App ID:</strong> 1510657308789349 &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:ndrier@gmail.com">ndrier@gmail.com</a></p>
+    <p class="meta"><strong>Developer:</strong> Clear Window Studios &nbsp;|&nbsp; <strong>Effective Date:</strong> December 7, 2026 &nbsp;|&nbsp; <strong>Meta App ID:</strong> 1510657308789349 &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:ndrier@gmail.com">ndrier@gmail.com</a></p>
 
-    <p>Clear Window Studios ("we", "our", "us") respects your privacy. Hunter VR ("the App") is designed so players and families can explore, craft, sail, and hunt monsters together safely on Meta Quest. This Privacy Policy explains what limited data is processed when you play Hunter VR.</p>
+    <p>Clear Window Studios ("we", "our", "us") respects your privacy. Hunter VR ("the App") is designed so players and families can explore, craft, sail, and hunt monsters together safely on Meta Quest. This Privacy Policy explains what specific user data is collected and processed when you use Hunter VR, how that data is used, who processes it, and how you can request deletion of your data.</p>
 
-    <h2>1. Information We Process &amp; How It Is Used</h2>
+    <h2>1. Data We Collect and Process &amp; How It Is Used</h2>
+    <p>Hunter VR requests access to specific Meta Horizon Platform features (<strong>User ID</strong>, <strong>User Age Category</strong>, and <strong>In-App Purchases</strong>) strictly for core app functionality, multiplayer authentication, youth safety compliance, and add-on purchase restoration. The table below summarizes every category of data processed by the App:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Data Category</th>
+          <th>Specific Data Collected / Processed</th>
+          <th>How It Is Used</th>
+          <th>Storage &amp; Retention</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Meta User ID &amp; Profile (<code>USER_ID</code>)</strong></td>
+          <td>Meta Horizon numeric User ID (<code>Users.GetLoggedInUser</code>), Meta User Proof authentication nonce (<code>Users.GetUserProof</code>), Meta Horizon display alias / username, and linked Unity Gaming Services Player ID.</td>
+          <td>Verifies app entitlement at launch; authenticates your account with Unity Gaming Services for optional 2–4 player Co-op multiplayer; displays your Meta username on in-session co-op nameplates and the Players &amp; Safety mute/block roster.</td>
+          <td>Display alias is stored locally in your device save file. Unity Gaming Services retains the linked authentication identifier until you request deletion. We do not store your Meta User ID on proprietary developer servers.</td>
+        </tr>
+        <tr>
+          <td><strong>User Age Category (<code>USER_AGE</code>)</strong></td>
+          <td>Meta Horizon Age Group bucket (<code>CH</code> Child 10–12, <code>TN</code> Teen 13–17, <code>AD</code> Adult 18+, or <code>UNKNOWN</code>) via <code>UserAgeCategory.Get()</code>. We do <strong>not</strong> receive or collect exact birthdates.</td>
+          <td>Enforces Mixed Ages (10+) Youth Privacy protections automatically on launch. Accounts reported as Child (<code>CH</code>) or <code>UNKNOWN</code> are placed in Youth Privacy Mode (public stranger matchmaking and open voice chat are disabled; solo play and private 6-character code rooms remain playable).</td>
+          <td>Processed in memory during your active play session only; never stored on external developer servers or shared with third parties.</td>
+        </tr>
+        <tr>
+          <td><strong>In-App Purchases (<code>IAP</code>)</strong></td>
+          <td>Owned durable add-on SKU identifiers (such as <code>buff_guy_bundle</code>), purchase entitlement/restoration status (<code>IAP.GetViewerPurchases</code> / durable cache), and localized store catalog pricing (<code>IAP.GetProductsBySKU</code>). Payment instruments and billing details are handled exclusively by Meta and are never accessible to us.</td>
+          <td>Displays localized pricing in the in-game shop, unlocks purchased cosmetic/add-on bundles, and automatically restores your owned add-on purchases if you reinstall Hunter VR or switch Meta Quest headsets.</td>
+          <td>Owned add-on SKU IDs are cached locally in your device save file (<code>hunter_profile.json</code>) and verified against Meta Horizon Platform servers on launch.</td>
+        </tr>
+        <tr>
+          <td><strong>Local Game Save &amp; Cloud Backup</strong></td>
+          <td>Game progress (inventory, crafted weapons, tech-tree unlocks, boss trophies, conquered islands, wearables, owned entitlement IDs, and VR comfort settings).</td>
+          <td>Saves and restores your gameplay progress and comfort preferences across sessions.</td>
+          <td>Stored locally on your headset (<code>hunter_profile.json</code>) and optionally backed up via Meta Quest Cloud Backup if enabled on your device.</td>
+        </tr>
+        <tr>
+          <td><strong>Co-op Multiplayer &amp; Spatial Voice Audio (Optional)</strong></td>
+          <td>Ephemeral gameplay state (avatar position, held items, ship/boss sync) and live real-time voice audio when your microphone is unmuted in a co-op room.</td>
+          <td>Enables optional 2–4 player cooperative gameplay and 3D spatial voice chat with teammates.</td>
+          <td>Strictly transient/real-time. Voice audio and room state are <strong>never recorded, archived, or stored</strong> and end immediately when you leave a room.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Additional Details on Meta Platform Data</h3>
     <ul>
-      <li><strong>Local Save Data &amp; Meta Cloud Backup:</strong> Your inventory, crafted weapons, unlocked tech-tree nodes, boss trophies, conquered islands, wearables, and VR comfort settings are stored locally on your Meta Quest device (<code>hunter_profile.json</code>) and may be backed up by Meta's built-in Android/Quest Cloud Backup service when enabled on your headset. You can erase your local save at any time in-game via the Left Menu (<code>☰</code>) <em>Reset Save</em> option or by uninstalling the app.</li>
-      <li><strong>Meta Platform Entitlement, Display Alias &amp; Add-on Purchases:</strong> At startup, Hunter VR uses the Meta Horizon Platform SDK to verify app entitlement, restore optional Meta Horizon Store add-on purchases (such as cosmetic/ability bundles), and read your Meta Horizon display alias so teammates see your Meta username on in-session co-op nameplates and the Players &amp; Safety roster. We do not collect or store your real name, email address, or friends list on external developer servers.</li>
-      <li><strong>Multiplayer Session Identifiers (Optional Co-op):</strong> When playing in a 2–4 player Co-op room, Unity Gaming Services (Authentication &amp; Multiplayer Relay/Sessions) routes ephemeral gameplay state (avatar transforms, held items, ship &amp; boss state) between players in your active session.</li>
-      <li><strong>Real-Time Spatial Voice Chat (Optional Co-op):</strong> When you join a Co-op room with your microphone unmuted, Unity Vivox transmits live real-time voice audio solely to other players in your active room. <strong>Voice audio is ephemeral and is never recorded, archived, or sold by us.</strong> You can mute your own microphone, mute individual players, block/hide players, or leave a room at any time via the in-game Left Menu (<code>☰</code>) <em>Players &amp; Safety</em> tab or Meta Quest system settings.</li>
+      <li><strong>Meta User ID (<code>USER_ID</code>):</strong> When you launch Hunter VR on Meta Quest, the App reads your Meta User ID, User Proof nonce, and Meta display alias via the Meta Horizon Platform SDK. The User ID and User Proof nonce are passed to Unity Gaming Services Authentication (<code>SignInWithOculusAsync</code>) to securely sign you into optional co-op sessions without requiring a separate username or password. Your display alias is shown to teammates in your active co-op room so you can recognize friends and use the Left Menu (<code>☰</code>) <em>Players &amp; Safety</em> mute/block controls.</li>
+      <li><strong>User Age Group (<code>USER_AGE</code>):</strong> Hunter VR checks your Meta Age Category on every startup to apply age-appropriate social defaults. We fail closed: if Meta reports a Child (<code>CH</code>) account or if the age category cannot be determined, public matchmaking and open voice chat remain disabled.</li>
+      <li><strong>In-App Purchases (<code>IAP</code>):</strong> All financial transactions are processed solely by Meta Platforms, Inc. through the Meta Horizon Store. Hunter VR only receives confirmation of which add-on SKUs you own so we can unlock and restore your items.</li>
     </ul>
 
     <h2>2. Data We Do NOT Collect</h2>
-    <p>Clear Window Studios does <strong>not</strong> sell personal data, does <strong>not</strong> run third-party advertising or behavioral tracking SDKs, does <strong>not</strong> collect precise GPS location, and does <strong>not</strong> require creating a separate account or entering an email address to play.</p>
+    <p>Clear Window Studios does <strong>not</strong> sell or rent personal data, does <strong>not</strong> use third-party advertising or behavioral tracking SDKs, does <strong>not</strong> collect your real name, email address, exact birthdate, payment card information, precise GPS location, contacts, or photos, and does <strong>not</strong> record voice chat.</p>
 
     <h2>3. Third-Party Infrastructure Providers</h2>
-    <p>Platform features and optional online co-op rely strictly on:</p>
+    <p>We share data only with the infrastructure providers strictly necessary to deliver Meta Quest platform features and optional co-op multiplayer:</p>
     <ul>
-      <li><strong>Meta Platforms, Inc.</strong> (Meta Horizon Platform SDK — entitlement verification, age category check, display alias, Cloud Backup, and Store add-on purchase restoration)</li>
-      <li><strong>Unity Technologies</strong> (Unity Gaming Services Authentication, Multiplayer Relay/Sessions, and Vivox live voice transport)</li>
+      <li><strong>Meta Platforms, Inc.</strong> — Meta Horizon Platform SDK (app entitlement verification, <code>USER_ID</code> &amp; display alias, <code>USER_AGE</code> age category check, <code>IAP</code> purchase processing &amp; restoration, and Meta Quest Cloud Backup).</li>
+      <li><strong>Unity Technologies</strong> — Unity Gaming Services (Oculus-linked Authentication, Multiplayer Relay/Sessions for co-op state sync, and Vivox for live ephemeral spatial voice transport).</li>
     </ul>
 
-    <h2>4. Data Retention &amp; Deletion Requests</h2>
-    <p>Save files remain on your headset (and your Meta Cloud Backup if enabled) until reset or deleted. Co-op session state and live voice audio are transient and end automatically when you leave a room. To request deletion of any Unity Gaming Services authentication identifier or ask privacy questions, email <a href="mailto:ndrier@gmail.com">ndrier@gmail.com</a>.</p>
+    <h2>4. How to Request Deletion of Your Data</h2>
+    <p>You have the right to request deletion of your data associated with Hunter VR at any time. Depending on the type of data, you can delete it directly or submit a deletion request to us:</p>
+
+    <div class="callout">
+      <strong>Request Deletion of Account-Linked / Multiplayer Data (Email Request):</strong><br />
+      To request permanent deletion of your Unity Gaming Services authentication record and any linked Meta User ID association held by our multiplayer provider, email <a href="mailto:ndrier@gmail.com?subject=Hunter%20VR%20Data%20Deletion%20Request">ndrier@gmail.com</a> with the subject line <strong>"Hunter VR Data Deletion Request"</strong> and include your <strong>Meta Horizon display name</strong> (or Meta User ID, if known).<br /><br />
+      We will verify your request, delete your associated Unity Gaming Services player authentication record, and send you email confirmation <strong>within 30 days</strong> (typically within 7 business days).
+    </div>
+
+    <ul>
+      <li><strong>Delete Local Save Data Immediately (Self-Service):</strong> Open the in-game Left Menu (<code>☰</code>) → <em>Settings</em> → <em>Reset Save</em> to wipe <code>hunter_profile.json</code> on your headset, or uninstall Hunter VR from your Meta Quest device.</li>
+      <li><strong>Delete Meta Cloud Backup Data:</strong> You can disable or delete Cloud Backup data for Hunter VR at any time via your Meta Quest device settings or <a href="https://secure.oculus.com/my/cloud/" target="_blank" rel="noopener noreferrer">Meta Quest Cloud Backup settings</a>.</li>
+      <li><strong>Delete Meta Platform Account &amp; Purchase Data:</strong> Your Meta Horizon account, Meta User ID, age category, and Meta Store purchase history are managed by Meta Platforms, Inc. and can be managed or deleted through the <a href="https://accountscenter.meta.com/" target="_blank" rel="noopener noreferrer">Meta Accounts Center</a> in accordance with Meta's Privacy Policy.</li>
+    </ul>
 
     <h2>5. Children's Privacy &amp; Mixed Ages (10+) Safeguards</h2>
-    <p>Hunter VR is built as a family-friendly cartoon adventure for Mixed Ages (10+). At startup, Hunter VR queries the Meta Horizon <code>UserAgeCategory</code> API (without collecting birthdates or personal information). For Child (10–12 / <code>CH</code>) accounts, Hunter VR automatically enables <strong>Youth Privacy Mode</strong>: public stranger matchmaking and open voice chat are disabled, while solo play and private 6-character code rooms remain playable. Parents and guardians can also manage Quest permissions through Meta Family Center.</p>
+    <p>Hunter VR is built as a family-friendly adventure for Mixed Ages (10+). By querying Meta's <code>UserAgeCategory</code> API (<code>USER_AGE</code>) at launch, Hunter VR automatically enables <strong>Youth Privacy Mode</strong> for Child (10–12 / <code>CH</code>) accounts, disabling public stranger matchmaking and open voice chat while keeping solo play and private 6-character code rooms available. Parents and guardians may also manage Quest permissions and data requests via Meta Family Center or by emailing <a href="mailto:ndrier@gmail.com">ndrier@gmail.com</a>.</p>
 
-    <h2>6. Updates to This Policy</h2>
-    <p>We may update this Privacy Policy as Hunter VR evolves. Any material changes will be reflected here with an updated effective date.</p>
+    <h2>6. Contact &amp; Policy Updates</h2>
+    <p>If you have any questions about this Privacy Policy or wish to exercise your privacy or data deletion rights, please contact Clear Window Studios at <a href="mailto:ndrier@gmail.com">ndrier@gmail.com</a>. We may update this Privacy Policy as Hunter VR evolves; any updates will be posted on this page with a revised effective date.</p>
   </div>
 </body>
 </html>
